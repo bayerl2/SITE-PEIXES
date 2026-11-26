@@ -1,0 +1,160 @@
+
+/* variáveis de cor e tipografia */
+:root {
+  --rio: #0e3c3b;        /* fundo escuro */
+  --agua: #e8f1ef;       /* fundo da página */
+  --escama: #f5b82e;     /* destaque */
+  --barro: #6b4f3a;      /* textos secundários */
+  --texto: #14262a;
+  --erro: #b3261e;
+  --ok: #1b6b3a;
+  --fonte-titulo: Georgia, "Times New Roman", serif;
+  --fonte-texto: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* base */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--agua);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; }
+
+/* foco visível */
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--escama);
+  outline-offset: 2px;
+}
+
+/* topo */
+.topo {
+  background: var(--rio);
+  color: #fff;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.menu {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  max-width: 60rem;
+  margin: 0 auto 2.5rem;
+}
+
+.menu a { color: var(--escama); text-decoration: none; font-weight: 600; }
+.menu a:hover { text-decoration: underline; }
+
+.topo-texto { max-width: 60rem; margin: 0 auto; }
+.topo h1 { font-size: clamp(2.2rem, 8vw, 4rem); margin: 0 0 1rem; max-width: 14ch; }
+.topo p { font-size: 1.1rem; max-width: 40rem; margin: 0; }
+
+/* seções */
+.secao { padding: 3rem 1.25rem; max-width: 60rem; margin: 0 auto; }
+.secao h2 { font-size: 1.8rem; margin: 0 0 1.5rem; }
+
+.secao-escura {
+  max-width: none;
+  background: var(--rio);
+  color: #fff;
+  padding-left: max(1.25rem, calc((100% - 60rem) / 2));
+  padding-right: max(1.25rem, calc((100% - 60rem) / 2));
+}
+
+.lista { margin: 0; padding-left: 1.2rem; max-width: 42rem; }
+.lista li { margin-bottom: 0.75rem; }
+.lista li::marker { color: var(--escama); }
+
+/* 5) especies */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.peixe {
+  background: #fff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border-bottom: 4px solid var(--escama);
+}
+
+.peixe img { width: 100%; height: 11rem; object-fit: cover; background: #cfe0dc; }
+.peixe h3 { margin: 1rem 1rem 0.25rem; font-size: 1.3rem; }
+.peixe p { margin: 0 1rem 1.25rem; color: var(--barro); }
+
+/* 6) form */
+.apoio { max-width: 40rem; margin-top: -0.5rem; }
+
+form {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  max-width: 32rem;
+}
+
+.campo { margin-bottom: 1.25rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+
+input, select {
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 2px solid #9db8b3;
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+/* campo com erro */
+.invalido { border-color: var(--erro); }
+
+.erro { color: var(--erro); font-size: 0.9rem; margin: 0.3rem 0 0; min-height: 1.2rem; }
+
+button {
+  background: var(--rio);
+  color: #fff;
+  border: 0;
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+button:hover { background: #165553; }
+
+/* 7) resultado */
+.resultado {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  border-left: 6px solid var(--ok);
+}
+.resultado h3 { margin: 0 0 0.5rem; color: var(--ok); }
+.resultado p { margin: 0.25rem 0; }
+.resultado .nota { color: var(--barro); font-size: 0.9rem; margin-top: 0.75rem; }
+
+/* 8) rodapé */
+.rodape {
+  background: var(--rio);
+  color: #cfe0dc;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.rodape p { margin: 0.25rem 0; }
+
+/* 9) ajustes para telas de celular */
+@media (max-width: 40rem) {
+  .secao { padding: 2rem 1rem; }
+  form { padding: 1rem; }
+  button { width: 100%; }
+}

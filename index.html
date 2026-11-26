@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça seis peixes de água doce do Brasil e calcule a ração diária do seu viveiro.">
+  <title>Peixes de Água Doce do Brasil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#especies">Espécies</a>
+      <a href="#curiosidades">Curiosidades</a>
+      <a href="#calculadora">Calculadora</a>
+    </nav>
+    <div class="topo-texto">
+      <h1>Peixes de água doce do Brasil</h1>
+      <p>Seis espécies que vivem em rios, lagos e viveiros do país, e uma calculadora para saber quanta ração um viveiro precisa por dia.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="especies" class="secao">
+      <h2>As espécies</h2>
+      <div class="grade">
+        <article class="peixe">
+          <img src="img/traira.png" alt="Traíra, peixe de corpo alongado e escuro com boca grande">
+          <h3>Traíra</h3>
+          <p>Predadora de corpo alongado e boca grande. Vive em águas paradas e rasas e se esconde entre as plantas.</p>
+        </article>
+        <article class="peixe">
+          <img src="img/tilapia.png" alt="Tilápia, peixe de corpo alto e achatado nas laterais">
+          <h3>Tilápia</h3>
+          <p>De origem africana, é a espécie mais criada em viveiros no Brasil por crescer rápido e aceitar ração.</p>
+        </article>
+        <article class="peixe">
+          <img src="img/tambaqui.png" alt="Tambaqui, peixe grande de corpo redondo e escuro">
+          <h3>Tambaqui</h3>
+          <p>Gigante da Bacia Amazônica, pode passar de 30 kg. Come frutos e sementes que caem na água.</p>
+        </article>
+        <article class="peixe">
+          <img src="img/pacu.png" alt="Pacu, peixe de corpo arredondado parecido com o tambaqui">
+          <h3>Pacu</h3>
+          <p>Parente do tambaqui, é comum no Pantanal. Tem dentes fortes para quebrar frutos duros.</p>
+        </article>
+        <article class="peixe">
+          <img src="img/lambari.png" alt="Lambari, peixe pequeno e prateado">
+          <h3>Lambari</h3>
+          <p>Pequeno e prateado, vive em cardumes em riachos de todo o país. Também é criado para pesca esportiva e isca.</p>
+        </article>
+        <article class="peixe">
+          <img src="img/cara.png" alt="Acará, peixe de corpo oval com nadadeiras grandes">
+          <h3>Acará</h3>
+          <p>Da família dos ciclídeos, cuida dos ovos e dos filhotes. É comum em lagos e aquários.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="curiosidades" class="secao secao-escura">
+      <h2>Curiosidades</h2>
+      <ul class="lista">
+        <li>A traíra consegue respirar ar do ambiente por um tempo e sobrevive em poças que quase secam.</li>
+        <li>O tambaqui e o pacu ajudam a espalhar sementes pela floresta alagada.</li>
+        <li>A tilápia é a espécie de peixe mais cultivada em viveiros no Brasil.</li>
+        <li>O lambari vive em cardumes, o que o protege de predadores.</li>
+      </ul>
+    </section>
+
+    <section id="calculadora" class="secao">
+      <h2>Calculadora de ração do viveiro</h2>
+      <p class="apoio">Informe a espécie, quantos peixes há no viveiro e o peso médio de cada um. A calculadora estima a ração diária.</p>
+
+      <form id="form-racao" novalidate>
+        <div class="campo">
+          <label for="especie">Espécie</label>
+          <select id="especie" name="especie">
+            <option value="">Escolha uma espécie</option>
+            <option value="traira">Traíra</option>
+            <option value="tilapia">Tilápia</option>
+            <option value="tambaqui">Tambaqui</option>
+            <option value="pacu">Pacu</option>
+            <option value="lambari">Lambari</option>
+            <option value="cara">Acará</option>
+          </select>
+          <p class="erro" id="erro-especie" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade de peixes</label>
+          <input type="number" id="quantidade" name="quantidade" step="any" placeholder="Ex.: 200">
+          <p class="erro" id="erro-quantidade" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="peso">Peso médio de cada peixe (em gramas)</label>
+          <input type="number" id="peso" name="peso" step="any" placeholder="Ex.: 350">
+          <p class="erro" id="erro-peso" role="alert"></p>
+        </div>
+
+        <button type="submit">Calcular ração</button>
+      </form>
+
+      <div id="resultado" class="resultado" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto escolar do curso Técnico em Desenvolvimento de Sistemas – SENAI/SC.</p>
+    <p>Os percentuais de ração são valores didáticos aproximados. Imagens e créditos estão no README.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
